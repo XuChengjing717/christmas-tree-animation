@@ -16,7 +16,7 @@ body{font-family:"Georgia","STSong",serif;background:radial-gradient(ellipse at 
 .treebox{height:min(82vh,850px);min-height:0;position:relative;display:grid;place-items:center}
 #tree{width:100%;height:100%;filter:drop-shadow(0 0 18px #f6a6e766)}
 .message{justify-self:center;max-width:390px;width:100%;text-shadow:0 0 24px #f7b4e833}
-.script{font:italic clamp(36px,4vw,64px)/1.2 "Segoe Script","Brush Script MT",cursive;color:#ffe8f5;white-space:nowrap;text-shadow:0 0 22px #f6a9dc88;margin-bottom:28px}
+.script{font:italic clamp(26px,3.6vw,50px)/1.2 "Segoe Script","Brush Script MT",cursive;color:#ffe8f5;white-space:nowrap;letter-spacing:-1.5px;text-shadow:0 0 22px #f6a9dc88;margin-bottom:28px}
 .to{font:600 17px/1.8 "STKaiti","KaiTi",serif;color:#f2bce0;letter-spacing:3px;margin-bottom:14px}
 .wish{font:clamp(16px,1.35vw,21px)/2.05 "STKaiti","KaiTi",serif;letter-spacing:2px;color:#f4e4f1}
 .small{margin-top:24px;color:#d4b4cf;font:12px/1.8 ui-monospace,monospace;letter-spacing:2px;opacity:.75}
@@ -89,7 +89,7 @@ function frame(now){
  const cx=w/2, top=h*.10, height=h*.77, base=Math.min(w*.43,h*.42);
  // soft spiral ribbon and stardust cone
  for(const p of particles){
-   const y=top+p.t*height, edge=1-p.t, ang=p.a+dt*.05;
+   const y=top+(1-p.t)*height, edge=1-p.t, ang=p.a+dt*.05;
    let x,y2;
    if(p.rr>0&&p.radius===p.radius){
      const spiral=p.t*Math.PI*18+dt*.18+p.seed*.1;
@@ -108,7 +108,7 @@ function frame(now){
  ctx.globalAlpha=1;ctx.shadowBlur=0;
  // luminous spiral garland
  ctx.save();ctx.beginPath();
- for(let i=0;i<=700;i++){const t=i/700,rad=base*(1-t)*.98,ang=t*Math.PI*18+dt*.16;const x=cx+Math.cos(ang)*rad,y=top+t*height+Math.sin(ang)*rad*.08;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ for(let i=0;i<=700;i++){const t=i/700,rad=base*t*.98,ang=t*Math.PI*18+dt*.16;const x=cx+Math.cos(ang)*rad,y=top+t*height+Math.sin(ang)*rad*.08;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
  ctx.strokeStyle="rgba(255,201,238,.52)";ctx.lineWidth=1.5;ctx.shadowColor="#ff9fe4";ctx.shadowBlur=15;ctx.stroke();ctx.restore();
  // heart at the crown
  ctx.save();ctx.translate(cx,top-10);const beat=1+.10*Math.sin(dt*3);
