@@ -60,6 +60,26 @@ function playMusicStep(){
  }
  musicStep++;
 }
+async function startMusic(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)throw new Error("Web Audio unavailable");
+ if(!audioContext||audioContext.state==="closed"){
+  audioContext=new AudioCtx();
+  musicMaster=audioContext.createGain();
+  musicMaster.gain.value=.65;
+  musicMaster.connect(audioContext.destination);
+ }
+ await audioContext.resume();
+ if(audioContext.state!=="running")throw new Error("Autoplay blocked");
+ if(musicTimer===null){
+  musicStep=0;playMusicStep();
+  musicTimer=setInterval(playMusicStep,380);
+ }
+ musicButton.hidden=false;
+ musicButton.textContent="♫ 暂停圣诞旋律";
+ musicButton.setAttribute("aria-pressed","true");
+}
+musicButton.hidden=true;
 musicButton.addEventListener("click",async()=>{
  if(musicTimer!==null){
   clearInterval(musicTimer);musicTimer=null;
@@ -69,19 +89,15 @@ musicButton.addEventListener("click",async()=>{
   musicButton.textContent="♫ 播放圣诞旋律";
   musicButton.setAttribute("aria-pressed","false");
   setTimeout(()=>oldContext.close().catch(()=>{}),350);
-  return;
+  audioContext=null;musicMaster=null;
+ }else{
+  try{await startMusic()}
+  catch{musicButton.hidden=false;musicButton.textContent="♫ 点击播放背景音乐"}
  }
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx){musicButton.textContent="此浏览器不支持音乐";return}
- audioContext=new AudioCtx();
- await audioContext.resume();
- musicMaster=audioContext.createGain();
- musicMaster.gain.value=.65;
- musicMaster.connect(audioContext.destination);
- musicStep=0;playMusicStep();
- musicTimer=setInterval(playMusicStep,380);
- musicButton.textContent="♫ 暂停圣诞旋律";
- musicButton.setAttribute("aria-pressed","true");
+});
+startMusic().catch(()=>{
+ musicButton.hidden=false;
+ musicButton.textContent="♫ 点击播放背景音乐";
 });
 let n=0;
 function grow(){
