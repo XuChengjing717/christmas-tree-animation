@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07151d"><title>圣诞树正在生成</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 80%,#173b32,#07151d 65%,#030912);color:#fff;font-family:Consolas,monospace;overflow:hidden}.scene{text-align:center;padding:20px 12px;max-width:100vw}.title{font:700 clamp(22px,7vw,30px) system-ui;letter-spacing:clamp(2px,1vw,5px);color:#f7e7b0;text-shadow:0 0 18px #ffd76a}.sub{margin:12px 0;color:#9fc9b1;font:clamp(12px,3.5vw,16px) system-ui}.tree{min-height:54vh;display:flex;align-items:center;justify-content:center;color:#46d17b;text-shadow:0 0 12px #21ff82}.tree-art{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.tree-row{display:flex;justify-content:center;align-items:center;white-space:nowrap;font-size:min(3.5vw,30px);height:1.13em}.cell{display:inline-flex;align-items:center;justify-content:center;width:.64em;height:1em;flex:0 0 .64em}.leaf{color:#46d17b;text-shadow:0 0 9px #21ff82}.star{height:1.3em;color:#ffe478;text-shadow:0 0 22px gold}.trunk{color:#b98254;text-shadow:0 0 8px #b98254}.bulb{display:block;width:.48em;height:.48em;border-radius:50%;box-shadow:0 0 9px currentColor}.bulb.red{background:#ff5964;color:#ff5964}.bulb.gold{background:#ffd166;color:#ffd166}.bulb.blue{background:#70d6ff;color:#70d6ff}.bulb.ivory{background:#fff1a8;color:#fff1a8}.apple{font-size:.72em;line-height:1;text-decoration:none;filter:drop-shadow(0 0 7px #ff6179);transform:scale(.92);cursor:pointer}.apple:active{transform:scale(1.2)}.apple:focus-visible{outline:2px solid #ffe7cb;outline-offset:2px;border-radius:50%}.photo-view{display:none;position:fixed;inset:0;z-index:20;place-items:center;padding:24px;background:rgba(3,6,14,.96);backdrop-filter:blur(8px)}.photo-view:target{display:grid}.photo-card{margin:0;max-width:min(92vw,520px);text-align:center;color:#f4e9f2;font:14px/1.6 system-ui}.photo-card img{display:block;max-width:100%;max-height:76svh;object-fit:contain;margin:0 auto 12px;border:1px solid #f8c7e955;border-radius:12px;box-shadow:0 0 30px #f2a4df33}.photo-back{position:absolute;top:max(14px,env(safe-area-inset-top));right:18px;color:#ffe8f5;text-decoration:none;font:32px/1 system-ui;text-shadow:0 0 12px #ff9de0}.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff9 99%,transparent),radial-gradient(2px 2px at 80px 120px,#fff8 99%,transparent),radial-gradient(1px 1px at 150px 70px,#fff9 99%,transparent);background-size:200px 180px;animation:snow 5s linear infinite}@keyframes snow{to{background-position:0 180px}}.hint{color:#d1dfd6;font:clamp(12px,3.5vw,14px) system-ui;margin-top:10px}@media(max-width:480px){.tree{min-height:50vh}.tree-row{font-size:min(4.5vw,18px)}.scene{padding:16px 8px}}
-</style></head><body><div class="snow"></div><main class="scene"><div class="title">MERRY CHRISTMAS</div><div class="sub">✦ 一棵圣诞树正在慢慢长出来 ✦</div><div id="tree" class="tree"></div><div class="hint">愿你拥有温暖闪亮的圣诞夜 · 谭10小猪猪天天开心</div></main>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 80%,#173b32,#07151d 65%,#030912);color:#fff;font-family:Consolas,monospace;overflow:hidden}.scene{text-align:center;padding:20px 12px;max-width:100vw}.title{font:700 clamp(22px,7vw,30px) system-ui;letter-spacing:clamp(2px,1vw,5px);color:#f7e7b0;text-shadow:0 0 18px #ffd76a}.sub{margin:12px 0;color:#9fc9b1;font:clamp(12px,3.5vw,16px) system-ui}.tree{min-height:54vh;display:flex;align-items:center;justify-content:center;color:#46d17b;text-shadow:0 0 12px #21ff82}.tree-art{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.tree-row{display:flex;justify-content:center;align-items:center;white-space:nowrap;font-size:min(3.5vw,30px);height:1.13em}.cell{display:inline-flex;align-items:center;justify-content:center;width:.64em;height:1em;flex:0 0 .64em}.leaf{color:#46d17b;text-shadow:0 0 9px #21ff82}.star{height:1.3em;color:#ffe478;text-shadow:0 0 22px gold}.trunk{color:#b98254;text-shadow:0 0 8px #b98254}.bulb{display:block;width:.48em;height:.48em;border-radius:50%;box-shadow:0 0 9px currentColor}.bulb.red{background:#ff5964;color:#ff5964}.bulb.gold{background:#ffd166;color:#ffd166}.bulb.blue{background:#70d6ff;color:#70d6ff}.bulb.ivory{background:#fff1a8;color:#fff1a8}.apple{font-size:.72em;line-height:1;text-decoration:none;filter:drop-shadow(0 0 7px #ff6179);transform:scale(.92);cursor:pointer}.apple:active{transform:scale(1.2)}.apple:focus-visible{outline:2px solid #ffe7cb;outline-offset:2px;border-radius:50%}.photo-view{display:none;position:fixed;inset:0;z-index:20;place-items:center;padding:24px;background:rgba(3,6,14,.96);backdrop-filter:blur(8px)}.photo-view:target{display:grid}.photo-card{margin:0;max-width:min(92vw,520px);text-align:center;color:#f4e9f2;font:14px/1.6 system-ui}.photo-card img{display:block;max-width:100%;max-height:76svh;object-fit:contain;margin:0 auto 12px;border:1px solid #f8c7e955;border-radius:12px;box-shadow:0 0 30px #f2a4df33}.photo-back{position:absolute;top:max(14px,env(safe-area-inset-top));right:18px;color:#ffe8f5;text-decoration:none;font:32px/1 system-ui;text-shadow:0 0 12px #ff9de0}.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff9 99%,transparent),radial-gradient(2px 2px at 80px 120px,#fff8 99%,transparent),radial-gradient(1px 1px at 150px 70px,#fff9 99%,transparent);background-size:200px 180px;animation:snow 5s linear infinite}@keyframes snow{to{background-position:0 180px}}.hint{color:#d1dfd6;font:clamp(12px,3.5vw,14px) system-ui;margin-top:10px}.music-toggle{display:inline-flex;align-items:center;gap:7px;margin:2px auto 0;padding:9px 15px;border:1px solid #8dcbb688;border-radius:999px;background:#0b2426cc;color:#d6f5df;font:14px system-ui;box-shadow:0 0 14px #4ee89a22;cursor:pointer;touch-action:manipulation}.music-toggle:active{transform:scale(.97)}.music-toggle:focus-visible{outline:2px solid #ffe478;outline-offset:3px}@media(max-width:480px){.tree{min-height:50vh}.tree-row{font-size:min(4.5vw,18px)}.scene{padding:16px 8px}}
+</style></head><body><div class="snow"></div><main class="scene"><div class="title">MERRY CHRISTMAS</div><div class="sub">✦ 一棵圣诞树正在慢慢长出来 ✦</div><button id="music-toggle" class="music-toggle" type="button" aria-pressed="false">♫ 播放圣诞旋律</button><div id="tree" class="tree"></div><div class="hint">愿你拥有温暖闪亮的圣诞夜 · 谭10小猪猪天天开心</div></main>
 <section class="photo-view" id="photo-apple"><a class="photo-back" href="#tree" aria-label="返回圣诞树">×</a><figure class="photo-card"><img src="apple-photo.jpg" alt="苹果对应的照片"><figcaption>苹果 · 平安喜乐，天天开心</figcaption></figure></section>
 <section class="photo-view" id="photo-peach"><a class="photo-back" href="#tree" aria-label="返回圣诞树">×</a><figure class="photo-card"><img src="photo-2.jpg" alt="桃子对应的照片"><figcaption>桃子 · 圣诞快乐</figcaption></figure></section>
 <section class="photo-view" id="photo-orange"><a class="photo-back" href="#tree" aria-label="返回圣诞树">×</a><figure class="photo-card"><img src="photo-3.jpg" alt="橘子对应的照片"><figcaption>橘子 · 圣诞快乐</figcaption></figure></section>
@@ -36,6 +36,53 @@ function makeTree(level,lit=true){
  }
  return html+'</div>';
 }
+const musicButton=document.querySelector("#music-toggle");
+let audioContext=null,musicTimer=null,musicStep=0,musicMaster=null;
+const melody=[392,494,587,784,698,587,494,440,392,440,494,587,494,440,392,0];
+const bass=[98,110,73,82];
+function bell(freq,when,duration,volume,type="sine"){
+ const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(volume,when+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(musicMaster);
+ osc.start(when);osc.stop(when+duration+.03);
+}
+function playMusicStep(){
+ const now=audioContext.currentTime+.03,beat=.38;
+ const note=melody[musicStep%melody.length];
+ if(note)bell(note,now,.48,.10);
+ if(musicStep%4===0){
+  const root=bass[(musicStep/4|0)%bass.length];
+  bell(root,now,1.35,.045,"triangle");
+  bell(root*1.5,now+.02,1.0,.022,"sine");
+ }
+ musicStep++;
+}
+musicButton.addEventListener("click",async()=>{
+ if(musicTimer!==null){
+  clearInterval(musicTimer);musicTimer=null;
+  const oldContext=audioContext,oldMaster=musicMaster;
+  oldMaster.gain.cancelScheduledValues(oldContext.currentTime);
+  oldMaster.gain.setTargetAtTime(.0001,oldContext.currentTime,.06);
+  musicButton.textContent="♫ 播放圣诞旋律";
+  musicButton.setAttribute("aria-pressed","false");
+  setTimeout(()=>oldContext.close().catch(()=>{}),350);
+  return;
+ }
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){musicButton.textContent="此浏览器不支持音乐";return}
+ audioContext=new AudioCtx();
+ await audioContext.resume();
+ musicMaster=audioContext.createGain();
+ musicMaster.gain.value=.65;
+ musicMaster.connect(audioContext.destination);
+ musicStep=0;playMusicStep();
+ musicTimer=setInterval(playMusicStep,380);
+ musicButton.textContent="♫ 暂停圣诞旋律";
+ musicButton.setAttribute("aria-pressed","true");
+});
 let n=0;
 function grow(){
  el.innerHTML=makeTree(n,false);
